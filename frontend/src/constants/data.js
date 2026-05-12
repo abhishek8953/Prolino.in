@@ -76,24 +76,43 @@ export const PRODUCTS = [
 
 export const FEATURES = [
 	{
-		icon: "",
-		title: "Integrity-Backed",
-		desc: "NABL & FSSAI certified with rigorous lab testing",
+		icon: "🌱",
+		title: "Natural Ingredients",
+		points: [
+			"100% plant-based formulation",
+			"No harmful chemicals used",
+			"Safe for daily usage",
+		],
 	},
+
 	{
-		icon: "",
-		title: "Gut-Friendly",
-		desc: "Zero bloat, pure digestive comfort",
+		icon: "⚡",
+		title: "Fast Results",
+		points: [
+			"Visible improvement quickly",
+			"Scientifically tested process",
+			"Designed for long-term impact",
+		],
 	},
+
 	{
-		icon: "",
-		title: "Performance",
-		desc: "20g protein for just ₹50",
+		icon: "🛡️",
+		title: "Premium Quality",
+		points: [
+			"High-quality raw materials",
+			"Strict quality control",
+			"Trusted manufacturing standards",
+		],
 	},
+
 	{
-		icon: "",
-		title: "The Hustler's Choice",
-		desc: "Built for the grind, not just the gym",
+		icon: "🚚",
+		title: "Quick Delivery",
+		points: [
+			"Fast nationwide shipping",
+			"Secure product packaging",
+			"Reliable customer support",
+		],
 	},
 ];
 
