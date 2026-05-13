@@ -44,6 +44,7 @@ export default function LandingPage({ cart = [], onAddToCart }) {
 			<FeaturesSection rr={rr} />
 			<PromiseSection rr={rr} />
 			{/* <CompetitiveEdgeSection rr={rr} /> */}
+			
 			<HowItWorksSection rr={rr} />
 			<EmailCaptureSection 
 				rr={rr}
