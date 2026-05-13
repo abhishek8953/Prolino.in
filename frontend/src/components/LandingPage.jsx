@@ -12,6 +12,7 @@ import CompetitiveEdgeSection from "./CompetitiveEdgeSection";
 import HowItWorksSection from "./HowItWorksSection";
 import EmailCaptureSection from "./EmailCaptureSection";
 import Footer from "./Footer";
+import MIddleBanner from "./MIddleBanner";
 
 export default function LandingPage({ cart = [], onAddToCart }) {
 	const [email, setEmail] = useState("");
@@ -44,7 +45,7 @@ export default function LandingPage({ cart = [], onAddToCart }) {
 			<FeaturesSection rr={rr} />
 			<PromiseSection rr={rr} />
 			{/* <CompetitiveEdgeSection rr={rr} /> */}
-			
+			<MIddleBanner />
 			<HowItWorksSection rr={rr} />
 			<EmailCaptureSection 
 				rr={rr}

@@ -6,8 +6,8 @@ import bannerPhtot from "../assets/photobanner.png";
 
 import { scrollToSection } from "../utils/helpers";
 
-import rightSide from "../assets/thandhai.jpg";
-import rightSide2 from "../assets/banner.png";
+import rightSide from "../assets/switch_white_t.png";
+import rightSide2 from "../assets/switch_choko_t.png";
 
 const BANNERS = [
 	{ id: 1, src: banner, alt: "Banner 1" },
@@ -507,22 +507,72 @@ export default function HeroSection() {
 
 const heroSwapStyles = `
   @keyframes slideInRight {
-    from { opacity: 0; transform: translateX(40px) scale(0.97); }
-    to   { opacity: 1; transform: translateX(0px) scale(1); }
+    from { 
+      opacity: 0; 
+      transform: translateX(40px) scale(0.97); 
+    }
+    to {   
+      opacity: 1; 
+      transform: translateX(0px) scale(1); 
+    }
   }
+
   @keyframes slideOutLeft {
-    from { opacity: 1; transform: translateX(0px) scale(1); }
-    to   { opacity: 0; transform: translateX(-40px) scale(0.97); }
+    from { 
+      opacity: 1; 
+      transform: translateX(0px) scale(1); 
+    }
+    to {   
+      opacity: 0; 
+      transform: translateX(-40px) scale(0.97); 
+    }
   }
-  .hero-img-in  { animation: slideInRight 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
-  .hero-img-out { animation: slideOutLeft 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
-  .hero-img-wrap { cursor: pointer; }
-  .hero-img-wrap:hover img { filter: drop-shadow(0 24px 44px rgba(45,106,64,0.35)) brightness(1.04); }
+
+  /* ✨ Smooth floating animation */
+  @keyframes smoothFloat {
+    0% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+    50% {
+      transform: translateY(-18px) rotate(0deg);
+    }
+    75% {
+      transform: translateY(-10px) rotate(-1deg);
+    }
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+  }
+
+  .hero-img-in {
+    animation:
+      slideInRight 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards,
+      smoothFloat 5s ease-in-out infinite;
+  }
+
+  .hero-img-out {
+    animation:
+      slideOutLeft 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+
+  .hero-img-wrap {
+    cursor: pointer;
+  }
+
+  .hero-img-wrap:hover img {
+    filter:
+      drop-shadow(0 24px 44px rgba(45,106,64,0.35))
+      brightness(1.04);
+  }
 `;
 
 function HeroImageSwapper({ img1, img2 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [animKey, setAnimKey] = useState(0);
+
   const images = [img1, img2];
 
   const handleClick = () => {
@@ -533,10 +583,15 @@ function HeroImageSwapper({ img1, img2 }) {
   return (
     <>
       <style>{heroSwapStyles}</style>
+
       <div
         className="hero-img-wrap"
         onClick={handleClick}
-        style={{ position: "relative", width: "300px", height: "300px" }}
+        style={{
+          position: "relative",
+          width: "300px",
+          height: "300px",
+        }}
         title="Click to switch image"
       >
         {images.map((src, i) => (
@@ -545,16 +600,22 @@ function HeroImageSwapper({ img1, img2 }) {
             src={src}
             alt={`Pro-Kit ${i + 1}`}
             draggable="false"
-            className={`pl-float ${i === activeIndex ? "hero-img-in" : "hero-img-out"}`}
+            className={`pl-float ${
+              i === activeIndex
+                ? "hero-img-in"
+                : "hero-img-out"
+            }`}
             style={{
               position: "absolute",
-              top: 0, left: 0,
+              top: 0,
+              left: 0,
               width: "300px",
               maxWidth: "100%",
               height: "auto",
               objectFit: "contain",
               mixBlendMode: "multiply",
-              filter: "drop-shadow(0 20px 36px rgba(45,106,64,0.20))",
+              filter:
+                "drop-shadow(0 20px 36px rgba(45,106,64,0.20))",
               transition: "filter 300ms ease",
               zIndex: i === activeIndex ? 2 : 1,
               pointerEvents: "none",
