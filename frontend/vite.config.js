@@ -12,4 +12,7 @@ export default defineConfig({
     imagetools(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  server: {
+    allowedHosts:["a789-180-149-224-53.ngrok-free.app"]
+  }
 })
