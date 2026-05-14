@@ -6,8 +6,8 @@ import bannerPhtot from "../assets/photobanner.png";
 
 import { scrollToSection } from "../utils/helpers";
 
-import rightSide from "../assets/switch_white_t.png";
-import rightSide2 from "../assets/switch_choko_t.png";
+import rightSide2 from "../assets/switch_white_t.png";
+import rightSide from "../assets/switch_choko_t.png";
 
 const BANNERS = [
 	{ id: 1, src: banner, alt: "Banner 1" },
