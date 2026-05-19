@@ -50,7 +50,7 @@ export default function Footer() {
 							</p>
 
 							<a
-								href="tel:+919999999999"
+								href="tel:+91 8218825989"
 								className="group inline-flex items-center gap-3 px-5 py-3 rounded-2xl transition-all duration-500 hover:-translate-y-1"
 								style={{
 									background: "rgba(201,169,110,0.08)",
